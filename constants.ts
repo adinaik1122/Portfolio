@@ -10,6 +10,16 @@ export const HERO_DATA = {
   tagline: "Stories in motion. Brands with character. Seamless visual effects.",
 };
 
+// Projects shown first on the homepage and at the top of the Work grid, in this order.
+export const LEAD_PROJECT_IDS = [
+  'ayurexim-reels',
+  'festive',
+  'ayurexim',
+  'optosphere',
+  'mg-1',
+  'comp-1',
+];
+
 export const PROJECTS: Project[] = [
   ...RECENT_PROJECTS,
   // ── VFX & Compositing ─────────────────────────────────────────────────────

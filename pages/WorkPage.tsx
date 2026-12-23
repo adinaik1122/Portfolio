@@ -1,7 +1,7 @@
 import React, { useState, useCallback, useEffect } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { PROJECTS } from '../constants';
+import { LEAD_PROJECT_IDS, PROJECTS } from '../constants';
 import { Discipline, DISCIPLINE_LABELS, Project } from '../types';
 import ProjectModal from '../components/ProjectModal';
 import YTThumbnail from '../components/YTThumbnail';
@@ -144,9 +144,14 @@ export default function WorkPage() {
     setActive(valid ? (f as Discipline) : 'all');
   }, [searchParams]);
 
+  const leadProjects = LEAD_PROJECT_IDS.flatMap(id => PROJECTS.find(p => p.id === id) ?? []);
+  const orderedProjects = [
+    ...leadProjects,
+    ...PROJECTS.filter(p => !LEAD_PROJECT_IDS.includes(p.id)),
+  ];
   const filtered = active === 'all'
-    ? PROJECTS
-    : PROJECTS.filter(p => p.discipline === active);
+    ? orderedProjects
+    : orderedProjects.filter(p => p.discipline === active);
 
   const openProject = useCallback(
     (project: Project) => navigate(`/work/${project.id}`),
