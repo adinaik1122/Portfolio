@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { X, ArrowLeft, ArrowRight } from 'lucide-react';
 import { Project, DISCIPLINE_LABELS } from '../types';
 import { PROJECTS } from '../constants';
+import ToolBadge from './ToolBadge';
 
 function MediaEmbed({ project }: { project: Project }) {
   if (project.type === 'video' && project.videoSrc) {
@@ -168,9 +169,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: Props) {
                   <p className="text-[9px] uppercase tracking-[0.2em] text-neutral-400 mb-1.5">Tools</p>
                   <div className="flex flex-wrap gap-1">
                     {project.tools.map(t => (
-                      <span key={t} className="text-[10px] px-2 py-0.5 bg-neutral-200 text-neutral-700 rounded-full">
-                        {t}
-                      </span>
+                      <ToolBadge key={t} name={t} />
                     ))}
                   </div>
                 </div>

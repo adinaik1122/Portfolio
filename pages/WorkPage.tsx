@@ -5,6 +5,7 @@ import { PROJECTS } from '../constants';
 import { Discipline, DISCIPLINE_LABELS, Project } from '../types';
 import ProjectModal from '../components/ProjectModal';
 import YTThumbnail from '../components/YTThumbnail';
+import ToolBadge from '../components/ToolBadge';
 
 const FILTERS: { label: string; value: 'all' | Discipline }[] = [
   { label: 'All',              value: 'all' },
@@ -99,6 +100,13 @@ function WorkCard({ project, index, isFeatured, onClick }: WorkCardProps) {
 
         {/* Title + client — bottom */}
         <div className="absolute bottom-0 left-0 right-0 px-4 py-4 sm:px-5 sm:py-5 z-10">
+          {project.tools.length > 0 && (
+            <div className="mb-2 flex flex-wrap gap-1">
+              {project.tools.slice(0, 3).map(t => (
+                <ToolBadge key={t} name={t} size="sm" />
+              ))}
+            </div>
+          )}
           <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.12em] text-white/50 mb-0.5 truncate">
             {project.client ?? project.discipline}
           </p>
