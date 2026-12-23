@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, Play } from 'lucide-react';
-import { PROJECTS } from '../constants';
+import { LEAD_PROJECT_IDS, PROJECTS } from '../constants';
 import { Project } from '../types';
 import YTThumbnail from '../components/YTThumbnail';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -15,10 +15,9 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: 'branding', label: 'Branding & Packaging' },
 ];
 const motionIds = new Set(['mg-1', 'mg-2', 'wedding-1', 'wedding-2']);
-const priorityIds = ['mg-1', 'ayurexim-reels', 'mg-2', 'comp-1', 'ayurexim', 'festive'];
 const orderedProjects = [...PROJECTS].sort((a, b) => {
-  const aIndex = priorityIds.indexOf(a.id);
-  const bIndex = priorityIds.indexOf(b.id);
+  const aIndex = LEAD_PROJECT_IDS.indexOf(a.id);
+  const bIndex = LEAD_PROJECT_IDS.indexOf(b.id);
   if (aIndex !== -1 || bIndex !== -1) return (aIndex === -1 ? Infinity : aIndex) - (bIndex === -1 ? Infinity : bIndex);
   return b.year - a.year;
 });
