@@ -1,17 +1,15 @@
 import React, { useEffect, lazy, Suspense } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, Play } from 'lucide-react';
-import { HERO_DATA, PROJECTS } from '../constants';
+import { HERO_DATA, LEAD_PROJECT_IDS, PROJECTS } from '../constants';
 import { WHATSAPP_URL } from '../constants/contact';
 import { DISCIPLINE_LABELS } from '../types';
 import YTThumbnail from '../components/YTThumbnail';
 import { usePageMeta } from '../hooks/usePageMeta';
 const About = lazy(() => import('../components/About'));
 const Contact = lazy(() => import('../components/Contact'));
-const selectedIds = ['mg-1', 'ayurexim-reels', 'mg-2', 'comp-1', 'ayurexim', 'festive'];
-const selected = selectedIds
-  .flatMap(id => PROJECTS.find(p => p.id === id) ?? [])
-  .sort((a, b) => b.year - a.year);
+const selected = LEAD_PROJECT_IDS
+  .flatMap(id => PROJECTS.find(p => p.id === id) ?? []);
 
 export default function HomePage() {
   usePageMeta('Aditya Naik | Video Editor & Motion Designer', 'Video editing, motion graphics, and visual storytelling by Aditya Naik. Explore selected motion, VFX, branding, and packaging work.', '/');

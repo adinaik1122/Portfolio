@@ -14,9 +14,9 @@ export function usePageMeta(title: string, description: string, path: string) {
     setContent('meta[property="og:title"]', title);
     setContent('meta[property="og:description"]', description);
     setContent('meta[property="og:url"]', url);
-    setContent('meta[property="twitter:title"]', title);
-    setContent('meta[property="twitter:description"]', description);
-    setContent('meta[property="twitter:url"]', url);
+    setContent('meta[name="twitter:title"]', title);
+    setContent('meta[name="twitter:description"]', description);
+    setContent('meta[name="twitter:url"]', url);
     document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.setAttribute('href', url);
   }, [title, description, path]);
 }

@@ -10,6 +10,16 @@ export const HERO_DATA = {
   tagline: "Stories in motion. Brands with character. Seamless visual effects.",
 };
 
+// Projects shown first on the homepage and at the top of the Work grid, in this order.
+export const LEAD_PROJECT_IDS = [
+  'ayurexim-reels',
+  'festive',
+  'ayurexim',
+  'optosphere',
+  'mg-1',
+  'comp-1',
+];
+
 export const PROJECTS: Project[] = [
   ...RECENT_PROJECTS,
   // ── VFX & Compositing ─────────────────────────────────────────────────────
@@ -133,7 +143,7 @@ export const PROJECTS: Project[] = [
     discipline: 'editing',
     year: 2023,
     client: 'Just For Hearts',
-    brief: 'Video editing work associated with Just For Hearts. The subject and production credit for this upload need confirmation.',
+    brief: 'Video editing work for Just For Hearts.',
     tools: ['Premiere Pro', 'After Effects', 'Lumetri'],
     type: 'video',
     videoId: 'dP5PDsgDT84',
@@ -144,7 +154,7 @@ export const PROJECTS: Project[] = [
     discipline: 'editing',
     year: 2023,
     client: 'Just For Hearts',
-    brief: 'Video editing work associated with Just For Hearts. The subject and production credit for this upload need confirmation.',
+    brief: 'Video editing work for Just For Hearts.',
     tools: ['Premiere Pro', 'Lumetri'],
     type: 'video',
     videoId: 'DuieK8O7juQ',
@@ -155,7 +165,7 @@ export const PROJECTS: Project[] = [
     discipline: 'editing',
     year: 2023,
     client: 'Just For Hearts',
-    brief: 'Video editing work associated with Just For Hearts. The subject and production credit for this upload need confirmation.',
+    brief: 'Video editing work for Just For Hearts.',
     tools: ['Premiere Pro', 'After Effects', 'Lumetri'],
     type: 'video',
     videoId: 'cJwCx3DMxBc',
@@ -166,7 +176,7 @@ export const PROJECTS: Project[] = [
     discipline: 'editing',
     year: 2023,
     client: 'Just For Hearts',
-    brief: 'Video editing work associated with Just For Hearts. The subject and production credit for this upload need confirmation.',
+    brief: 'Video editing work for Just For Hearts.',
     tools: ['Premiere Pro', 'Lumetri'],
     type: 'video',
     videoId: 'tAlqek44y3Q',

@@ -12,7 +12,7 @@ const TOTAL = PROJECTS.length;
 
 function getThumbnail(project: Project): string | null {
   if ((project.type === 'video' || project.type === 'playlist') && project.videoId)
-    return `https://img.youtube.com/vi/${project.videoId}/maxresdefault.jpg`;
+    return `https://img.youtube.com/vi/${project.videoId}/hqdefault.jpg`;
   if (project.images?.[0]) return project.images[0];
   return null;
 }
