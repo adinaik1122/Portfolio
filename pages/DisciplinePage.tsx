@@ -89,6 +89,7 @@ function WorkCard({ project, onClick }: { project: Project; onClick: () => void 
     <button type="button" onClick={onClick} aria-label={`View project: ${project.title}`} className="group min-w-0 w-full text-left border border-neutral-800 bg-neutral-900">
       <div className={`relative overflow-hidden ${project.type === 'image' ? 'aspect-[4/3] bg-neutral-100' : 'aspect-video bg-neutral-800'}`}>
         {project.type === 'video-collection' && project.videos?.[0] ? <img src={project.videos[0].poster} alt="" loading="lazy" className="w-full h-full object-cover" />
+        : project.videoSrc && project.poster ? <img src={project.poster} alt="" loading="lazy" className="w-full h-full object-cover" />
           : project.type === 'image' ? <img src={project.images?.[0]} alt={project.imageCaptions?.[0] ?? project.title} loading="lazy" className="w-full h-full object-contain" />
           : project.type === 'video' && project.videoId ? <YTThumbnail videoId={project.videoId} className="w-full h-full object-cover" />
           : <div className="h-full flex items-center justify-center p-8 bg-[#292333]"><p className="font-serif text-3xl text-white text-center">{project.title}</p></div>}
@@ -110,7 +111,9 @@ export default function DisciplinePage() {
   const [showAll, setShowAll] = useState(false);
   const disc = discipline as Discipline;
   const meta = DISCIPLINE_META[disc];
-  const projects = PROJECTS.filter(p => p.discipline === disc);
+  const projects = PROJECTS
+    .filter(p => p.discipline === disc)
+    .sort((a, b) => b.year - a.year);
   const modalProject = projects.find(p => p.id === id);
   usePageMeta(
     `${modalProject?.title ?? DISCIPLINE_LABELS[disc] ?? 'Work'} | Aditya Naik`,

@@ -9,6 +9,9 @@ function MediaEmbed({ project, selectedVideo }: { project: Project; selectedVide
     const video = project.videos[selectedVideo];
     return <video key={video.src} src={video.src} poster={video.poster} controls playsInline preload="none" className="absolute inset-0 w-full h-full object-contain bg-neutral-950" aria-label={video.title} />;
   }
+  if (project.type === 'video' && project.videoSrc) {
+    return <video src={project.videoSrc} poster={project.poster} controls playsInline preload="none" className="absolute inset-0 w-full h-full object-contain bg-neutral-950" aria-label={project.title} />;
+  }
   if (project.type === 'playlist' && project.videoId) {
     return (
       <iframe
@@ -129,7 +132,7 @@ export default function ProjectModal({ project, onClose, onNavigate }: Props) {
         <div className="overflow-y-auto flex-1 overscroll-contain">
 
           {/* Video / Image */}
-          <div className={`relative w-full bg-neutral-950 flex-shrink-0 ${project.type === 'video-collection' ? 'h-[65dvh] max-h-[680px]' : ''}`} style={project.type === 'video-collection' ? undefined : { paddingBottom: '56.25%' }}>
+          <div className={`relative w-full bg-neutral-950 flex-shrink-0 ${project.type === 'video-collection' || project.videoSrc ? 'h-[65dvh] max-h-[680px]' : ''}`} style={project.type === 'video-collection' || project.videoSrc ? undefined : { paddingBottom: '56.25%' }}>
             <MediaEmbed project={project} selectedVideo={selectedVideo} />
             {/* Close — always visible */}
             <button

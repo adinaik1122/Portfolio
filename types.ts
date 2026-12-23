@@ -32,6 +32,8 @@ export interface Project {
   type: 'video' | 'playlist' | 'image' | 'video-collection';
   videoId?: string;
   videos?: { title: string; src: string; poster: string }[];
+  videoSrc?: string;
+  poster?: string;
   // Image/design projects
   images?: string[];
   imageCaptions?: string[];
