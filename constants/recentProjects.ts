@@ -53,11 +53,15 @@ export const RECENT_PROJECTS: Project[] = [
     ],
     "type": "image",
     "images": [
+      "/projects/festive/mockups/01-blush-petals.jpg",
+      "/projects/festive/mockups/lineup.jpg",
       "/projects/festive/01.png",
       "/projects/festive/02.png",
       "/projects/festive/03.png"
     ],
     "imageCaptions": [
+      "Blush Petals — 3D can mockup",
+      "All 13 variants — 3D can mockups",
       "Rose — full label artwork",
       "Citrus Burst — full label artwork",
       "Aqua Mist — full label artwork"
